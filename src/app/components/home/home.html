@@ -1,0 +1,55 @@
+<div class="pokedex-container">
+  <!-- Pokedex Header Lights -->
+  <div class="pokedex-lights">
+    <div class="big-blue-light"></div>
+    <div class="small-lights">
+      <div class="light red"></div>
+      <div class="light yellow"></div>
+      <div class="light green"></div>
+    </div>
+  </div>
+
+  <!-- Search Area -->
+  <div class="search-area">
+    <input 
+      type="text" 
+      class="search-input" 
+      placeholder="Pesquisar Pokémon por nome ou ID..." 
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    >
+  </div>
+
+  <!-- Main Screen -->
+  <div class="pokedex-screen">
+    @if (filteredPokemons.length > 0) {
+      <div class="pokemon-grid">
+        @for(pokemon of filteredPokemons; track pokemon.id) {
+          <div class="pokemon-card">
+            <div class="pokemon-image-container">
+              <img [src]="pokemon.imageUrl" [alt]="pokemon.name">
+            </div>
+            <div class="pokemon-info">
+              <span class="pokemon-id">#{{ pokemon.id | number:'3.0-0' }}</span>
+              <h2 class="pokemon-name">{{ pokemon.name }}</h2>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-message">
+        Nenhum Pokémon encontrado.
+      </div>
+    }
+  </div>
+
+  <!-- Pokedex Footer Buttons -->
+  <div class="pokedex-footer">
+    <div class="blue-button"></div>
+    <div class="control-buttons">
+      <div class="rect-button red-rect"></div>
+      <div class="rect-button blue-rect"></div>
+    </div>
+    <div class="cross-button"></div>
+  </div>
+</div>
